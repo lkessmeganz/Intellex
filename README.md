@@ -1,9 +1,9 @@
-[![Build Status](https://travis-ci.org/ncapdevi/FragNav.svg?branch=master)](https://travis-ci.org/ncapdevi/FragNav)
+[![Build Status](https://travis-ci.org/ncapdevi/Nessus2Elasticsearch.svg?branch=master)](https://travis-ci.org/ncapdevi/Nessus2Elasticsearch)
 
-# FragNav
+# Nessus2Elasticsearch
 Android library for managing multiple stacks of fragments (e.g., [Bottom Navigation ](https://www.google.com/design/spec/components/bottom-navigation.html), [Navigation Drawer](https://www.google.com/design/spec/patterns/navigation-drawer.html)).  This library does NOT include the UI for bottom tab bar layout.  For that, I recommend either [BottomBar](https://github.com/roughike/BottomBar) (which is the library shown in the demo) or [AHBottomNavigation](https://github.com/aurelhubert/ahbottomnavigation). This library helps maintain order after pushing onto and popping from multiple stacks(tabs). It also helps with switching between desired tabs and clearing the stacks.
 
-<img src="https://raw.githubusercontent.com/ncapdevi/FragNav/master/FragNavDemo.gif" width="30%" />
+<img src="https://raw.githubusercontent.com/ncapdevi/Nessus2Elasticsearch/master/Nessus2ElasticsearchDemo.gif" width="30%" />
 
 ## Sample
 With [Material Design Bottom Navigation pattern](https://www.google.com/design/spec/components/bottom-navigation.html), and other tabbed navigation, managing multiple stacks of fragments can be a real headache.  The example file shows best practice for navigating deep within a tab stack.
@@ -18,7 +18,7 @@ implementation 'com.ncapdevi:frag-nav:2.4.0'   //or or `compile` if on older gra
 
 ### Initialize using a builder and one of two methods
 ```java
-builder = FragNavController.newBuilder(savedInstanceState, getSupportFragmentManager(), R.id.container);
+builder = Nessus2ElasticsearchController.newBuilder(savedInstanceState, getSupportFragmentManager(), R.id.container);
 ```
 #### 1.
 Create a list of fragments and pass them in
@@ -39,7 +39,7 @@ builder.rootFragments(fragments);
 Allow for dynamically creating the base class by implementing the NavListener in your class and overriding the getRootFragment method
 
 ```java
-public class YourActivity extends AppCompatActivity implements FragNavController.RootFragmentListener {
+public class YourActivity extends AppCompatActivity implements Nessus2ElasticsearchController.RootFragmentListener {
 ```
 
 ```java
@@ -68,7 +68,7 @@ builder.rootFragmentListener(this, 5)
 
 #### 3.
 ```java
-mFragNavController = builder.build();
+mNessus2ElasticsearchController = builder.build();
 ```
 
 ### SaveInstanceState
@@ -91,33 +91,33 @@ In your activity, you'll also want to override your onSaveInstanceState like so
 Tab switching is indexed to try to prevent you from sending in wrong indices. It also will throw an error if you try to switch to a tab you haven't defined a base fragment for.
 
 ```java
-fragNavController.switchTab(NavController.TAB1);
+Nessus2ElasticsearchController.switchTab(NavController.TAB1);
 ```
 
 ### Push a fragment
 You can only push onto the currently selected index
 ```java
-        fragNavController.pushFragment(FoodFragment.newInstance())
+        Nessus2ElasticsearchController.pushFragment(FoodFragment.newInstance())
 ```
 
 ### Pop a fragment
 You can only pop from the currently selected index. This can throw an UnsupportedOperationException if trying to pop the root fragment
 ```java
-        fragNavController.popFragment();
+        Nessus2ElasticsearchController.popFragment();
 ```
 ### Pop multiple fragments
 You can pop multiple fragments at once, with the same rules as above applying.  If the pop depth is deeper than possible, it will stop when it gets to the root fragment
 ```java
-       fragNavController.popFragments(3);
+       Nessus2ElasticsearchController.popFragments(3);
 ```
 ### Replacing a fragment
 You can only replace onto the currently selected index
 ```java
-        fragNavController.replaceFragment(Fragment fragment);
+        Nessus2ElasticsearchController.replaceFragment(Fragment fragment);
 ```
 ### You can also clear the stack to bring you back to the base fragment
 ```java
-        fragNavController.clearStack();
+        Nessus2ElasticsearchController.clearStack();
 ```
 ### You can also navigate your DialogFragments using
 ```java
@@ -128,11 +128,11 @@ You can only replace onto the currently selected index
 
 ### Transaction Options
 All of the above transactions can also be done with defined transaction options.
-The FragNavTransactionOptions have a builder that can be used.
+The Nessus2ElasticsearchTransactionOptions have a builder that can be used.
 ```java
-public class FragNavTransactionOptions {
+public class Nessus2ElasticsearchTransactionOptions {
     List<Pair<View, String>> sharedElements;
-    @FragNavController.Transit
+    @Nessus2ElasticsearchController.Transit
     int transition = FragmentTransaction.TRANSIT_NONE;
     @AnimRes
     int enterAnimation = 0;
@@ -150,14 +150,14 @@ public class FragNavTransactionOptions {
 ```
 
 ### Get informed of fragment transactions
-Have your activity implement FragNavController.TransactionListener
+Have your activity implement Nessus2ElasticsearchController.TransactionListener
  and you will have methods that inform you of tab switches or fragment transactions
 
 A sample application is in the repo if you need to see how it works.
 
 ### Fragment Transitions
 
-Use FragNavController.setTransitionMode();
+Use Nessus2ElasticsearchController.setTransitionMode();
 
 ### Helper functions
 ```java
@@ -256,26 +256,26 @@ Fragments transitions in this library use attach()/detch() (http://daniel-codes.
 
 ### History & Back navigation between tabs
 
-The reason behind this feature is that many of the "big" apps out there has a fairly similar approach for handling back navigation. When the user starts to tap the back button the current tab's fragments are being thrown away (FragNav default configuration does this too). The more interesting part comes when the user reaches the "root" fragment of the current tab. At this point there are several approaches that we can choose:
+The reason behind this feature is that many of the "big" apps out there has a fairly similar approach for handling back navigation. When the user starts to tap the back button the current tab's fragments are being thrown away (Nessus2Elasticsearch default configuration does this too). The more interesting part comes when the user reaches the "root" fragment of the current tab. At this point there are several approaches that we can choose:
 
 - Nothing happens on further back button taps - **This is the default**
-- FragNav tracks "Tab History" and send a tab switch signal and we navigate back in history to the previous tab. 
+- Nessus2Elasticsearch tracks "Tab History" and send a tab switch signal and we navigate back in history to the previous tab. 
 
 To use the history keeping mode you'll have to add extra parameters to the builder:
 
 ```java
-mNavController = FragNavController.newBuilder(...)
+mNavController = Nessus2ElasticsearchController.newBuilder(...)
                 ...
-                .switchController(FragNavTabHistoryController.UNLIMITED_TAB_HISTORY, new FragNavSwitchController() {
+                .switchController(Nessus2ElasticsearchTabHistoryController.UNLIMITED_TAB_HISTORY, new Nessus2ElasticsearchSwitchController() {
                     @Override
-                    public void switchTab(int index, @Nullable FragNavTransactionOptions transactionOptions) {
+                    public void switchTab(int index, @Nullable Nessus2ElasticsearchTransactionOptions transactionOptions) {
                         bottomBar.selectTabAtPosition(index);
                     }
                 })
                 .build();
 ```
 
-Here first we have to choose between two flavors (see below for details), then we'll have to provide a callback that handles the tab switch trigger (This is required so that our UI element that also contain the state of the selected tab can update itself - aka switching the tabs always triggered by the application never by FragNav).
+Here first we have to choose between two flavors (see below for details), then we'll have to provide a callback that handles the tab switch trigger (This is required so that our UI element that also contain the state of the selected tab can update itself - aka switching the tabs always triggered by the application never by Nessus2Elasticsearch).
 
 |          UNLIMITED_TAB_HISTORY           |          UNIQUE_TAB_HISTORY          |
 | :--------------------------------------: | :----------------------------------: |
@@ -298,22 +298,22 @@ While having a good architecture and caching most of the data that is presented 
 **WARNING** - Keep in mind that using **show and hide does not trigger the usual lifecycle events** of the fragments so app developer has to manually take care of handling state which is usually done in the Fragment onPause/Stop and onResume/Start methods.
 
 ```java
-mNavController = FragNavController.newBuilder(...)
+mNavController = Nessus2ElasticsearchController.newBuilder(...)
                 ...
-                .fragmentHideStrategy(FragNavController.DETACH_ON_NAVIGATE_HIDE_ON_SWITCH)
+                .fragmentHideStrategy(Nessus2ElasticsearchController.DETACH_ON_NAVIGATE_HIDE_ON_SWITCH)
                 .eager(true)
                 .build();
 ```
 
 There is also a possibility to automatically add and inflate all the root fragments right after creation (This makes sense only using *HIDE* and *DETACH_ON_NAVIGATE_HIDE_ON_SWITCH* modes). To have this you should set "eager" mode to true on the builder (Default is false).
 
-## Apps Using FragNav
+## Apps Using Nessus2Elasticsearch
 
 Feel free to send me a pull request with your app and I'll link you here:
 
 | Logo                                     | Name       | Play Store                               |
 | ---------------------------------------- | ---------- | ---------------------------------------- |
-| <img alt='Skyscanner' src='https://assets.brandfolder.com/odwv71-9z8zyo-8xj1p3/v/718530/view@2x.png' height='48px'/> | Skyscanner | <a href='https://play.google.com/store/apps/details?id=net.skyscanner.android.main&utm_source=Github&utm_campaign=FragNav&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' height='70px'/></a> |
+| <img alt='Skyscanner' src='https://assets.brandfolder.com/odwv71-9z8zyo-8xj1p3/v/718530/view@2x.png' height='48px'/> | Skyscanner | <a href='https://play.google.com/store/apps/details?id=net.skyscanner.android.main&utm_source=Github&utm_campaign=Nessus2Elasticsearch&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' height='70px'/></a> |
 | <img alt='Fonic' src='https://www.fonic.de/assets/images/about/fonic.png' height='48px'/> | Fonic / Fonic Mobile | <a href='https://play.google.com/store/apps/details?id=de.fonic.meinfonic'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' height='70px'/></a> |
 
 ## Contributions
@@ -324,7 +324,7 @@ The sample app in the repository uses [BottomBar](https://github.com/roughike/Bo
 ## License
 
 ```
-FragNav Android Fragment Navigation Library
+Nessus2Elasticsearch Android Fragment Navigation Library
 Copyright (c) 2016 Nic Capdevila (http://github.com/ncapdevi).
 
 Licensed under the Apache License, Version 2.0 (the "License");
